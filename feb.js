@@ -1,4 +1,0 @@
-function feb(n)
-{
-    
-}

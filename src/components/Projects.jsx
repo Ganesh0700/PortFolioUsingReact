@@ -2,28 +2,30 @@ import React from 'react';
 import Section from './Section';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
-import Card from './Card'; // We'll create this next
-import projects from '../data/projects'; // Import the data
+import Card from './Card';
+import Reveal from './Reveal';
+import projects from '../data/projects';
 
 const Projects = () => {
   return (
-    <Section id="projects">
+    <Section id="projects" className="py-20">
       <Container>
-        <SectionTitle 
-          title="My Projects" 
-          description="A selection of my recent work showcasing my skills in web development." 
+        <SectionTitle
+          title="Featured Projects"
+          description="Production-focused builds with refined UI interactions and full-stack functionality."
         />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <Card
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              image={project.image}
-              tags={project.tags}
-              liveLink={project.liveLink}
-              githubLink={project.githubLink}
-            />
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
+            <Reveal key={project.id} delay={index * 0.08}>
+              <Card
+                title={project.title}
+                description={project.description}
+                image={project.image}
+                tags={project.tags}
+                liveLink={project.liveLink}
+                githubLink={project.githubLink}
+              />
+            </Reveal>
           ))}
         </div>
       </Container>

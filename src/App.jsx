@@ -1,49 +1,68 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Education from './components/Education';
-import Experience from './components/Experience';
-import Certifications from './components/Certifications';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
-import './index.css';
+import PageTransition from './components/PageTransition';
+import useLenis from './hooks/useLenis';
+import useGsapMicroInteractions from './hooks/useGsapMicroInteractions';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ProjectsPage from './pages/ProjectsPage';
+import SkillsPage from './pages/SkillsPage';
+import EducationPage from './pages/EducationPage';
+import ExperiencePage from './pages/ExperiencePage';
+import CertificationsPage from './pages/CertificationsPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
+
+const THEME_STORAGE_KEY = 'theme';
+
+const withPageTransition = (element) => <PageTransition>{element}</PageTransition>;
 
 function App() {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      return savedTheme === 'dark';
+  const location = useLocation();
+  useLenis();
+  useGsapMicroInteractions(location.pathname);
+
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      return savedTheme;
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return 'dark';
   });
 
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-  }, [isDarkMode]);
+    const isDarkMode = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDarkMode);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
 
-  const toggleTheme = () => {
-    setIsDarkMode((prev) => !prev);
-  };
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [location.pathname]);
+
+  const toggleTheme = () => setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
+  const isDarkMode = theme === 'dark';
 
   return (
     <div className="flex flex-col min-h-screen bg-background-light dark:bg-background-dark transition-colors duration-300">
       <Header toggleTheme={toggleTheme} isDarkMode={isDarkMode} />
       <main className="flex-grow">
-        <Hero />
-        <Projects />
-        <Skills />
-        <Education />
-        <Experience />
-        <Certifications />
-        <Contact />
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={withPageTransition(<HomePage />)} />
+            <Route path="/about" element={withPageTransition(<AboutPage />)} />
+            <Route path="/projects" element={withPageTransition(<ProjectsPage />)} />
+            <Route path="/skills" element={withPageTransition(<SkillsPage />)} />
+            <Route path="/education" element={withPageTransition(<EducationPage />)} />
+            <Route path="/experience" element={withPageTransition(<ExperiencePage />)} />
+            <Route path="/certifications" element={withPageTransition(<CertificationsPage />)} />
+            <Route path="/contact" element={withPageTransition(<ContactPage />)} />
+            <Route path="*" element={withPageTransition(<NotFoundPage />)} />
+          </Routes>
+        </AnimatePresence>
       </main>
       <Footer />
     </div>

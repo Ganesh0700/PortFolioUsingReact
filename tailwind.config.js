@@ -1,31 +1,31 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./src/**/*.{js,ts,jsx,tsx,html}"],
+export default {
+  darkMode: 'class',
+  content: ['./src/**/*.{js,ts,jsx,tsx,html}'],
   theme: {
     extend: {
       colors: {
-  primary: {
-    light: "#3b82f6",   // blue-500 (main accent in light mode)
-    dark: "#2563eb",    // blue-600 (main accent in dark mode)
-  },
-  secondary: {
-    light: "#0ea5e9",   // sky-500 (secondary accent in light mode)
-    dark: "#0284c7",    // sky-600 (secondary accent in dark mode)
-  },
-  background: {
-    light: "#f9fafb",   // gray-50 (soft white background)
-    dark: "#111827",    // gray-900 (dark background)
-  },
-  surface: {
-    light: "#ffffff",   // white (cards/sections in light mode)
-    dark: "#1f2937",    // slate-800 (cards/sections in dark mode)
-  },
-},
-
+        primary: {
+          light: '#0891b2', // cyan-600 (accent in light mode)
+          dark: '#00f5ff', // neon cyan (accent in dark mode)
+        },
+        secondary: {
+          light: '#334155', // slate-700
+          dark: '#94a3b8', // slate-400
+        },
+        background: {
+          light: '#f8fafc', // slate-50
+          dark: '#0f0f0f', // premium dark background
+        },
+        surface: {
+          light: '#ffffff', // white
+          dark: '#16181d', // deep slate
+        },
+      },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui"], // global font
+        sans: ['Inter', 'ui-sans-serif', 'system-ui'], // global font
       },
     },
   },
   plugins: [],
-};
+}

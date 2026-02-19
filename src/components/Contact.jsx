@@ -1,85 +1,126 @@
 import React, { useRef, useState } from 'react';
+import emailjs from 'emailjs-com';
+import { FaPaperPlane } from 'react-icons/fa';
 import Section from './Section';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
-import emailjs from 'emailjs-com';
-import { FaPaperPlane } from 'react-icons/fa';
+import Reveal from './Reveal';
 
 const Contact = () => {
-  const form = useRef();
-  const [status, setStatus] = useState('');
+  const formRef = useRef(null);
+  const [status, setStatus] = useState('idle');
 
-  const sendEmail = (e) => {
-    e.preventDefault();
+  const sendEmail = (event) => {
+    event.preventDefault();
+
+    if (!formRef.current) {
+      return;
+    }
 
     setStatus('sending');
 
-    // Replace with your actual Email.js Service ID, Template ID, and Public Key
     const serviceId = 'service_k5qspxm';
     const templateId = 'template_5n0zzg2';
     const publicKey = 'AKXwEFwJxNexu6lGv';
 
-    emailjs.sendForm(serviceId, templateId, form.current, publicKey)
-      .then((result) => {
-        console.log('Email sent successfully!', result.text);
+    emailjs.sendForm(serviceId, templateId, formRef.current, publicKey).then(
+      () => {
         setStatus('success');
-        form.current.reset();
-      }, (error) => {
-        console.error('Failed to send email:', error.text);
+        formRef.current.reset();
+      },
+      () => {
         setStatus('error');
-      });
+      }
+    );
   };
 
   return (
-    <Section id="contact">
+    <Section id="contact" className="py-20">
       <Container>
-        <SectionTitle 
-          title="Contact" 
-          description="Feel free to get in touch with me for collaborations or opportunities." 
+        <SectionTitle
+          title="Contact"
+          description="Let’s discuss your project, internship role, or collaboration idea."
         />
-        <div className="max-w-xl mx-auto bg-surface-light dark:bg-surface-dark rounded-lg shadow-md p-8">
-          <form ref={form} onSubmit={sendEmail} className="space-y-6">
-            <div>
-              <label htmlFor="user_name" className="block text-sm font-medium text-secondary-light dark:text-secondary-dark mb-1">Name</label>
-              <input 
-                type="text" 
-                id="user_name" 
-                name="user_name" 
-                required 
-                className="w-full px-4 py-2 border rounded-md bg-transparent text-secondary-light dark:text-secondary-dark border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-light focus:dark:ring-primary-dark"
-              />
-            </div>
-            <div>
-              <label htmlFor="user_email" className="block text-sm font-medium text-secondary-light dark:text-secondary-dark mb-1">Email</label>
-              <input 
-                type="email" 
-                id="user_email" 
-                name="user_email" 
-                required 
-                className="w-full px-4 py-2 border rounded-md bg-transparent text-secondary-light dark:text-secondary-dark border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-light focus:dark:ring-primary-dark"
-              />
-            </div>
-            <div>
-              <label htmlFor="message" className="block text-sm font-medium text-secondary-light dark:text-secondary-dark mb-1">Message</label>
-              <textarea 
-                id="message" 
-                name="message" 
-                rows="4" 
-                required 
-                className="w-full px-4 py-2 border rounded-md bg-transparent text-secondary-light dark:text-secondary-dark border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-light focus:dark:ring-primary-dark"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              className="w-full flex justify-center items-center gap-2 px-6 py-3 border border-transparent text-base font-medium rounded-full text-white bg-primary-light dark:bg-primary-dark hover:opacity-90 transition-opacity"
-            >
-              Send Message <FaPaperPlane />
-            </button>
-          </form>
-          {status === 'sending' && <p className="mt-4 text-center text-primary-light dark:text-primary-dark">Sending...</p>}
-          {status === 'success' && <p className="mt-4 text-center text-green-500">Message sent successfully!</p>}
-          {status === 'error' && <p className="mt-4 text-center text-red-500">Failed to send message. Please try again.</p>}
-        </div>
+
+        <Reveal>
+          <div className="mx-auto max-w-2xl glass-card rounded-2xl p-6 sm:p-8">
+            <form ref={formRef} onSubmit={sendEmail} className="space-y-5">
+              <div>
+                <label
+                  htmlFor="user_name"
+                  className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+                >
+                  Name
+                </label>
+                <input
+                  id="user_name"
+                  name="user_name"
+                  type="text"
+                  required
+                  className="w-full rounded-lg border border-slate-300/70 dark:border-cyan-300/20 bg-white/70 dark:bg-slate-900/70 px-4 py-3 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300/30"
+                  placeholder="Your name"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="user_email"
+                  className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+                >
+                  Email
+                </label>
+                <input
+                  id="user_email"
+                  name="user_email"
+                  type="email"
+                  required
+                  className="w-full rounded-lg border border-slate-300/70 dark:border-cyan-300/20 bg-white/70 dark:bg-slate-900/70 px-4 py-3 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300/30"
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="message"
+                  className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  className="w-full rounded-lg border border-slate-300/70 dark:border-cyan-300/20 bg-white/70 dark:bg-slate-900/70 px-4 py-3 text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-300/30"
+                  placeholder="Tell me about your project..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                data-gsap-glow
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-cyan-300/50 bg-cyan-300/90 px-6 py-3 font-semibold text-slate-900 transition-all hover:bg-cyan-200 hover:shadow-[0_0_24px_rgba(0,245,255,0.35)]"
+              >
+                Send Message
+                <FaPaperPlane />
+              </button>
+            </form>
+
+            {status === 'sending' && (
+              <p className="mt-4 text-center text-sm text-cyan-700 dark:text-cyan-300">Sending...</p>
+            )}
+            {status === 'success' && (
+              <p className="mt-4 text-center text-sm text-emerald-600 dark:text-emerald-300">
+                Message sent successfully.
+              </p>
+            )}
+            {status === 'error' && (
+              <p className="mt-4 text-center text-sm text-rose-600 dark:text-rose-300">
+                Failed to send message. Please try again.
+              </p>
+            )}
+          </div>
+        </Reveal>
       </Container>
     </Section>
   );
